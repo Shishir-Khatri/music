@@ -23,7 +23,7 @@ export default function AdminLogin({ onLogin }) {
         <div className="admin-login" id="adminLogin">
             <div className="login-card glass-card">
                 <div className="login-header">
-                    <h2>BIKKI <span className="gradient-text">GURUNG</span></h2>
+                    <h2>ALEX <span className="gradient-text">REED</span></h2>
                     <p>Admin Panel</p>
                 </div>
                 <form id="loginForm" onSubmit={handleSubmit}>

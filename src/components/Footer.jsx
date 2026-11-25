@@ -9,7 +9,7 @@ export default function Footer() {
             <div className="footer-container">
                 <div className="footer-grid">
                     <div className="footer-brand">
-                        <h3 className="footer-logo">BIKKI <span className="gradient-text">GURUNG</span></h3>
+                        <h3 className="footer-logo">ALEX <span className="gradient-text">REED</span></h3>
                         <p id="footerDesc">{settings.footerDesc}</p>
                         <div className="footer-social">
                             <a href={contact.socialYoutube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i className="fab fa-youtube" aria-hidden="true"></i></a>
@@ -49,8 +49,8 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <p>&copy; {new Date().getFullYear()} Bikki Gurung. All Rights Reserved.</p>
-                    <p>Made with <i className="fas fa-heart" style={{ color: 'var(--primary)' }} aria-hidden="true"></i><span className="sr-only"> love</span></p>
+                    <p>&copy; {new Date().getFullYear()} Alex Reed. All Rights Reserved.</p>
+                    <p>Made with <i className="fas fa-heart" style={{ color: 'var(--primary)' }} aria-hidden="true"></i><span className="sr-only"> love</span> by <a href="https://shishirkhattri.netlify.app" style={{ color: 'var(--primary)', fontWeight: 800, textShadow: 'none', textDecoration: 'none' }} target="_blank" rel="noopener noreferrer">SHISHIR</a></p>
                 </div>
             </div>
         </footer>

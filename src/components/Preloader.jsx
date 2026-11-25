@@ -14,7 +14,7 @@ export default function Preloader() {
                 <div className="preloader-ring"></div>
                 <div className="preloader-ring"></div>
                 <div className="preloader-ring"></div>
-                <span className="preloader-text">BIKKI GURUNG</span>
+                <span className="preloader-text">ALEX REED</span>
             </div>
         </div>
     );

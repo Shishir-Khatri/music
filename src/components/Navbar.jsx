@@ -81,8 +81,8 @@ export default function Navbar() {
             <nav id="navbar" className={scrolled ? 'scrolled' : ''} aria-label="Main navigation">
                 <div className="nav-container">
                     <a href="#" className="nav-logo">
-                        <span className="logo-text">BIKKI</span>
-                        <span className="logo-full">GURUNG</span>
+                        <span className="logo-text">ALEX</span>
+                        <span className="logo-full">REED</span>
                     </a>
                     <ul className="nav-links" ref={navLinksRef} onMouseLeave={handleMouseLeave}>
                         <div className="nav-indicator" style={indicatorStyle}></div>

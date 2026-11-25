@@ -274,7 +274,7 @@ export default function AdminDashboard({ onLogout }) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `bikki-gurung-data-${Date.now()}.json`;
+        a.download = `artist-portfolio-data-${Date.now()}.json`;
         a.click();
         showToast('Data exported!', 'success');
     };
@@ -343,7 +343,7 @@ export default function AdminDashboard({ onLogout }) {
             {/* Sidebar */}
             <aside className={`admin-sidebar${sidebarCollapsed ? ' collapsed' : ''}${mobileSidebarOpen ? ' mobile-open' : ''}`} id="adminSidebar">
                 <div className="sidebar-header">
-                    <h3>BIKKI <span className="gradient-text">G.</span></h3>
+                    <h3>ALEX <span className="gradient-text">R.</span></h3>
                     <button className="sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)}>
                         <i className="fas fa-bars"></i>
                     </button>
@@ -426,11 +426,11 @@ export default function AdminDashboard({ onLogout }) {
                                 <div className="form-row">
                                     <div className="form-group">
                                         <label>First Name</label>
-                                        <input type="text" value={heroForm.firstName} onChange={(e) => setHeroForm({ ...heroForm, firstName: e.target.value })} placeholder="BIKKI" />
+                                        <input type="text" value={heroForm.firstName} onChange={(e) => setHeroForm({ ...heroForm, firstName: e.target.value })} placeholder="ALEX" />
                                     </div>
                                     <div className="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" value={heroForm.lastName} onChange={(e) => setHeroForm({ ...heroForm, lastName: e.target.value })} placeholder="GURUNG" />
+                                        <input type="text" value={heroForm.lastName} onChange={(e) => setHeroForm({ ...heroForm, lastName: e.target.value })} placeholder="REED" />
                                     </div>
                                 </div>
                                 <div className="form-group">

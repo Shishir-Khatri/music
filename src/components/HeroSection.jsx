@@ -56,7 +56,7 @@ export default function HeroSection() {
                         <img
                             id="heroImage"
                             src={hero.image}
-                            alt="Bikki Gurung - Nepali singer and musician"
+                            alt="Alex Reed - Singer and musician"
                             width="420"
                             height="520"
                             fetchpriority="high"

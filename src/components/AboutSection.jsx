@@ -16,7 +16,7 @@ export default function AboutSection() {
                             <img
                                 id="aboutImage"
                                 src={about.image}
-                                alt="Bikki Gurung performing"
+                                alt="Alex Reed performing live"
                                 width="500"
                                 height="600"
                                 loading="lazy"
