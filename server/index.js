@@ -171,6 +171,14 @@ app.delete('/api/:collection/:id', async (req, res) => {
     }
 });
 
+// Serve built React frontend in production (for Render single-service deployment)
+const distPath = path.join(__dirname, '../dist');
+app.use(express.static(distPath));
+app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(distPath, 'index.html'));
+});
+
 mongoose.connect(MONGODB_URI)
     .then(async () => {
         console.log('Connected to MongoDB:', MONGODB_URI);
