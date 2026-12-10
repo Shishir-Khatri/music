@@ -5,7 +5,13 @@ import ImageUploader from './ImageUploader';
 
 export default function AdminDashboard({ onLogout }) {
     const showToast = useToast();
-    const [activePanel, setActivePanel] = useState('dashboard');
+    const validPanels = ['dashboard', 'hero', 'about', 'music', 'events', 'gallery', 'contact', 'messages', 'settings'];
+    const getInitialPanel = () => {
+        const hash = window.location.hash.replace('#', '');
+        return validPanels.includes(hash) ? hash : 'dashboard';
+    };
+
+    const [activePanel, setActivePanel] = useState(getInitialPanel);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [refreshKey, setRefreshKey] = useState(0);
@@ -75,8 +81,20 @@ export default function AdminDashboard({ onLogout }) {
         contact: 'Contact Info', messages: 'Messages', settings: 'Settings'
     };
 
+    useEffect(() => {
+        const onHashChange = () => {
+            const hash = window.location.hash.replace('#', '');
+            if (validPanels.includes(hash)) {
+                setActivePanel(hash);
+            }
+        };
+        window.addEventListener('hashchange', onHashChange);
+        return () => window.removeEventListener('hashchange', onHashChange);
+    }, []);
+
     const switchPanel = (id) => {
         setActivePanel(id);
+        window.location.hash = id;
         setMobileSidebarOpen(false);
     };
 
@@ -274,7 +292,7 @@ export default function AdminDashboard({ onLogout }) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `artist-portfolio-data-${Date.now()}.json`;
+        a.download = `bikki-gurung-data-${Date.now()}.json`;
         a.click();
         showToast('Data exported!', 'success');
     };
@@ -343,7 +361,7 @@ export default function AdminDashboard({ onLogout }) {
             {/* Sidebar */}
             <aside className={`admin-sidebar${sidebarCollapsed ? ' collapsed' : ''}${mobileSidebarOpen ? ' mobile-open' : ''}`} id="adminSidebar">
                 <div className="sidebar-header">
-                    <h3>ALEX <span className="gradient-text">R.</span></h3>
+                    <h3>BIKKI <span className="gradient-text">G.</span></h3>
                     <button className="sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)}>
                         <i className="fas fa-bars"></i>
                     </button>
@@ -426,11 +444,11 @@ export default function AdminDashboard({ onLogout }) {
                                 <div className="form-row">
                                     <div className="form-group">
                                         <label>First Name</label>
-                                        <input type="text" value={heroForm.firstName} onChange={(e) => setHeroForm({ ...heroForm, firstName: e.target.value })} placeholder="ALEX" />
+                                        <input type="text" value={heroForm.firstName} onChange={(e) => setHeroForm({ ...heroForm, firstName: e.target.value })} placeholder="BIKKI" />
                                     </div>
                                     <div className="form-group">
                                         <label>Last Name</label>
-                                        <input type="text" value={heroForm.lastName} onChange={(e) => setHeroForm({ ...heroForm, lastName: e.target.value })} placeholder="REED" />
+                                        <input type="text" value={heroForm.lastName} onChange={(e) => setHeroForm({ ...heroForm, lastName: e.target.value })} placeholder="GURUNG" />
                                     </div>
                                 </div>
                                 <div className="form-group">
@@ -513,7 +531,7 @@ export default function AdminDashboard({ onLogout }) {
                                 ) : music.map(song => (
                                     <div key={song.id} className="admin-item">
                                         <div className="admin-item-info">
-                                            <img src={song.cover || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100&h=100&fit=crop'} className="admin-item-thumb" alt={song.title} onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100&h=100&fit=crop'; }} />
+                                            <img src={song.cover || 'https://i.ytimg.com/vi/rmM9XP9j2ms/hqdefault.jpg'} className="admin-item-thumb" alt={song.title} onError={(e) => { e.target.src = 'https://i.ytimg.com/vi/rmM9XP9j2ms/hqdefault.jpg'; }} />
                                             <div className="admin-item-details">
                                                 <h4>{song.title}</h4>
                                                 <p>{song.album || 'Single'} • {song.year || ''} • {song.duration || ''}</p>
@@ -618,7 +636,7 @@ export default function AdminDashboard({ onLogout }) {
                                     <div className="empty-state"><i className="fas fa-images"></i><p>No photos added yet</p></div>
                                 ) : gallery.map(photo => (
                                     <div key={photo.id} className="admin-gallery-item">
-                                        <img src={photo.image} alt={photo.caption || ''} onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=200&fit=crop'; }} />
+                                        <img src={photo.image} alt={photo.caption || ''} onError={(e) => { e.target.src = 'https://i.ytimg.com/vi/bituOYCU3vA/hqdefault.jpg'; }} />
                                         <div className="admin-gallery-actions">
                                             <button className="edit-btn" onClick={() => openEditGallery(photo.id)}><i className="fas fa-pen"></i></button>
                                             <button className="delete-btn" onClick={() => deleteGallery(photo.id)}><i className="fas fa-trash"></i></button>

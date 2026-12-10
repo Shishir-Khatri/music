@@ -6,27 +6,26 @@ export default function SmoothScroll({ children }) {
 
     useLayoutEffect(() => {
         const lenis = new Lenis({
-            duration: 2.0,
-            lerp: 0.05, // Much slower/smoother transition
+            duration: 1.0,
+            lerp: 0.12,
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
             wheelMultiplier: 1,
-            smoothTouch: true,
-            touchMultiplier: 0.5, // Heavy/Weighted feel for precision
+            smoothTouch: false,
             infinite: false,
         });
 
         lenisRef.current = lenis;
 
+        let rafId;
         function raf(time) {
             lenis.raf(time);
-            requestAnimationFrame(raf);
+            rafId = requestAnimationFrame(raf);
         }
 
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
 
-        // Manual anchor click handling to ensure smooth scroll via Lenis
         const handleAnchorClick = (e) => {
             const target = e.target.closest('a[href^="#"]');
             if (target) {
@@ -37,8 +36,8 @@ export default function SmoothScroll({ children }) {
                 const element = document.querySelector(id);
                 if (element) {
                     lenis.scrollTo(element, {
-                        offset: -100, // Account for navbar height
-                        duration: 1.5,
+                        offset: -100,
+                        duration: 1.0,
                         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
                     });
                 }
@@ -48,6 +47,7 @@ export default function SmoothScroll({ children }) {
         document.addEventListener('click', handleAnchorClick);
 
         return () => {
+            cancelAnimationFrame(rafId);
             lenis.destroy();
             document.removeEventListener('click', handleAnchorClick);
         };

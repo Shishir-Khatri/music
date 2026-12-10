@@ -12,7 +12,7 @@ export default function EventsSection() {
                 <div className="section-header" data-animate="fade-up">
                     <span className="section-tag"><i className="fas fa-calendar-alt" aria-hidden="true"></i> Events</span>
                     <h2 className="section-title">Upcoming <span className="gradient-text">Shows</span></h2>
-                    <p className="section-desc">Catch Alex Reed live at these upcoming events</p>
+                    <p className="section-desc">Catch Bikki Gurung live at these upcoming shows</p>
                 </div>
                 <div className="events-list" id="eventsList">
                     {sortedEvents.length === 0 ? (

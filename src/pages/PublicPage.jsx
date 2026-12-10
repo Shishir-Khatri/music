@@ -25,48 +25,50 @@ export default function PublicPage() {
                     if (entry.isIntersecting) {
                         const el = entry.target;
                         const animType = el.getAttribute('data-animate');
-                        const delay = parseFloat(el.getAttribute('data-delay') || '0');
+                        const rawDelay = parseFloat(el.getAttribute('data-delay') || '0');
+                        const delay = Math.min(rawDelay * 0.5, 0.35);
 
                         gsap.fromTo(el,
                             {
                                 opacity: 0,
-                                y: animType === 'fade-up' ? 40 : 0,
-                                x: animType === 'fade-left' ? 40 : animType === 'fade-right' ? -40 : 0,
+                                y: animType === 'fade-up' ? 28 : 0,
+                                x: animType === 'fade-left' ? 28 : animType === 'fade-right' ? -28 : 0,
                             },
                             {
                                 opacity: 1,
                                 y: 0,
                                 x: 0,
-                                duration: 0.8,
+                                duration: 0.55,
                                 delay,
                                 ease: 'power2.out',
+                                force3D: true,
+                                clearProps: 'transform'
                             }
                         );
                         observer.unobserve(el);
                     }
                 });
-            }, { threshold: 0.15 });
+            }, { threshold: 0.1 });
 
             // Initial observation
             document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
 
-            // Watch for dynamically added elements (like music cards after DB fetch)
+            // Watch for dynamically added elements inside #main-content
+            const mainEl = document.getElementById('main-content') || document.body;
             const mutationObserver = new MutationObserver((mutations) => {
                 mutations.forEach(mutation => {
                     mutation.addedNodes.forEach(node => {
-                        if (node.nodeType === 1) { // Element node
-                            // Check the node itself
+                        if (node.nodeType === 1) {
                             if (node.hasAttribute('data-animate')) {
                                 observer.observe(node);
                             }
-                            // Check its children
                             node.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
                         }
                     });
                 });
             });
 
-            mutationObserver.observe(document.body, { childList: true, subtree: true });
+            mutationObserver.observe(mainEl, { childList: true, subtree: true });
 
             return () => {
                 observer.disconnect();

@@ -75,7 +75,7 @@ export default function ThreeScene() {
         const meshCount = isMobile ? 4 : 8;
         for (let i = 0; i < meshCount; i++) {
             const geo = geometries[i % geometries.length];
-            const mesh = new THREE.Mesh(geo, floatMaterial.clone());
+            const mesh = new THREE.Mesh(geo, floatMaterial);
             mesh.position.set(
                 (Math.random() - 0.5) * 60,
                 (Math.random() - 0.5) * 60,
@@ -104,9 +104,7 @@ export default function ThreeScene() {
 
         // Pause on tab hidden
         const onVisibilityChange = () => {
-            if (document.hidden) {
-                isVisible = false;
-            }
+            isVisible = !document.hidden;
         };
         document.addEventListener('visibilitychange', onVisibilityChange);
 
@@ -121,8 +119,8 @@ export default function ThreeScene() {
             mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
         };
 
-        window.addEventListener('resize', onResize);
-        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('resize', onResize, { passive: true });
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
 
         // Animation loop — skips rendering when not visible
         let animationId;

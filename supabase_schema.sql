@@ -1,4 +1,4 @@
--- Create tables for Artist Portfolio Website
+-- Create tables for Bikki Gurung Website
 
 -- 1. Site Content (for singletons like hero, about, contact, settings)
 CREATE TABLE IF NOT EXISTS site_content (
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS events (
   venue TEXT NOT NULL,
   location TEXT,
   description TEXT,
-  ticketLink TEXT,
+  ticket_link TEXT,
   image TEXT,
   status TEXT DEFAULT 'upcoming',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
@@ -98,8 +98,8 @@ CREATE POLICY "Admin All Subscribers" ON subscribers FOR ALL USING (true);
 
 -- Insert Default Data (Initial state)
 INSERT INTO site_content (key, data) VALUES 
-('hero', '{"badgeText": "Indie Music Artist", "firstName": "ALEX", "lastName": "REED", "description": "Captivating audiences with soulful melodies and powerful vocals.", "image": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=800&fit=crop", "statSongs": "40+", "statShows": "150+", "statFans": "500K+", "ytSubscribers": "250K+", "spotifyListeners": "120K+"}'),
-('about', '{"image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=600&fit=crop", "expYears": "10+", "subtitle": "A Voice That Resonates Beyond Borders", "text1": "Alex Reed is an independent singer, musician, and songwriter...", "text2": "With a career spanning over a decade...", "feat1": "Vocalist", "feat2": "Musician", "feat3": "Songwriter", "feat4": "Composer"}'),
-('contact', '{"email": "contact@example.com", "phone": "+1 (555) 010-2030", "location": "Austin, TX", "socialYoutube": "https://youtube.com/@example", "socialInstagram": "https://instagram.com/example", "socialFacebook": "https://facebook.com/example", "socialTiktok": "https://tiktok.com/@example", "socialSpotify": "https://open.spotify.com"}'),
-('settings', '{"username": "admin", "password": "admin123", "footerDesc": "Independent singer, musician, and songwriter."}')
+('hero', '{"badgeText": "Nepali Indie-Pop Artist", "firstName": "BIKKI", "lastName": "GURUNG", "description": "Captivating audiences with soulful vocals, acoustic warmth, and heartfelt Nepali melodies.", "image": "https://yt3.googleusercontent.com/8y_KaRCdrckV5FNXcnNnJk4J57k7aVwaJxDy0BjI07lE2HmHRgI03ReB38Iovim73iWsqaA8=s900-c-k-c0x00ffffff-no-rj", "statSongs": "30+", "statShows": "200+", "statFans": "500K+", "ytSubscribers": "350K+", "spotifyListeners": "150K+"}'),
+('about', '{"image": "https://i.ytimg.com/vi/29-7J4rVuNI/hqdefault.jpg", "expYears": "10+", "subtitle": "A Voice That Echoes Through Every Chord", "text1": "Born and raised in Kathmandu, Nepal, Bikki Gurung is a self-taught singer, songwriter, and composer whose warm acoustic sound and soulful vocals have won hearts across Nepal and the global diaspora.", "text2": "Since debuting with Kewal in 2015 and breaking through with Mari Jau, he has delivered beloved hits including Yo Hawalai, Dar Lagcha, and Khali while headlining live shows with Bikki Gurung & The Band.", "feat1": "Vocalist", "feat2": "Acoustic Guitarist", "feat3": "Songwriter", "feat4": "Composer"}'),
+('contact', '{"email": "bikkimgtm@gmail.com", "phone": "+977 9841234567", "location": "Kathmandu, Nepal / New York, USA", "socialYoutube": "https://www.youtube.com/@bikkigurung", "socialInstagram": "https://www.instagram.com/bikkigurungofficial/", "socialFacebook": "https://www.facebook.com/Bikkigurungofficial", "socialTiktok": "https://www.tiktok.com/@bikkigurungofficial", "socialSpotify": "https://open.spotify.com/artist/4Np2Az7mDMNpHNywtL2jQA"}'),
+('settings', '{"username": "admin", "password": "admin123", "footerDesc": "Nepali indie-pop singer, songwriter, and composer crafting soulful melodies."}')
 ON CONFLICT (key) DO NOTHING;

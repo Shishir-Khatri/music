@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { useDB } from '../hooks/useDB';
 
 export default function Navbar() {
+    const [contact] = useDB('contact');
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState('home');
     const [menuOpen, setMenuOpen] = useState(false);
@@ -22,7 +24,7 @@ export default function Navbar() {
             setActiveSection(current);
         };
 
-        window.addEventListener('scroll', onScroll);
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
@@ -81,8 +83,8 @@ export default function Navbar() {
             <nav id="navbar" className={scrolled ? 'scrolled' : ''} aria-label="Main navigation">
                 <div className="nav-container">
                     <a href="#" className="nav-logo">
-                        <span className="logo-text">ALEX</span>
-                        <span className="logo-full">REED</span>
+                        <span className="logo-text">BIKKI</span>
+                        <span className="logo-full">GURUNG</span>
                     </a>
                     <ul className="nav-links" ref={navLinksRef} onMouseLeave={handleMouseLeave}>
                         <div className="nav-indicator" style={indicatorStyle}></div>
@@ -128,10 +130,11 @@ export default function Navbar() {
                         ))}
                     </ul>
                     <div className="mobile-social">
-                        <a href="#" className="social-icon" aria-label="YouTube"><i className="fab fa-youtube" aria-hidden="true"></i></a>
-                        <a href="#" className="social-icon" aria-label="Instagram"><i className="fab fa-instagram" aria-hidden="true"></i></a>
-                        <a href="#" className="social-icon" aria-label="Facebook"><i className="fab fa-facebook" aria-hidden="true"></i></a>
-                        <a href="#" className="social-icon" aria-label="TikTok"><i className="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a href={contact.socialYoutube} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="YouTube"><i className="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href={contact.socialInstagram} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram"><i className="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href={contact.socialFacebook} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Facebook"><i className="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href={contact.socialTiktok} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="TikTok"><i className="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a href={contact.socialSpotify} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Spotify"><i className="fab fa-spotify" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>

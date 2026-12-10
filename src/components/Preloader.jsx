@@ -4,7 +4,7 @@ export default function Preloader() {
     const [hidden, setHidden] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => setHidden(true), 2000);
+        const timer = setTimeout(() => setHidden(true), 500);
         return () => clearTimeout(timer);
     }, []);
 
@@ -14,7 +14,7 @@ export default function Preloader() {
                 <div className="preloader-ring"></div>
                 <div className="preloader-ring"></div>
                 <div className="preloader-ring"></div>
-                <span className="preloader-text">ALEX REED</span>
+                <span className="preloader-text">BIKKI GURUNG</span>
             </div>
         </div>
     );

@@ -61,7 +61,7 @@ export default function GallerySection() {
                                         height="400"
                                         loading="lazy"
                                         decoding="async"
-                                        onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop'; }}
+                                        onError={(e) => { e.target.src = 'https://i.ytimg.com/vi/bituOYCU3vA/hqdefault.jpg'; }}
                                     />
                                     <div className="gallery-overlay">
                                         <div>

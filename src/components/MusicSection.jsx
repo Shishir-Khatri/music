@@ -38,13 +38,13 @@ export default function MusicSection() {
                             >
                                 <div className="music-cover">
                                     <img
-                                        src={song.cover || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop'}
+                                        src={song.cover || 'https://i.ytimg.com/vi/rmM9XP9j2ms/hqdefault.jpg'}
                                         alt={`${song.title} album cover`}
                                         width="400"
                                         height="400"
                                         loading="lazy"
                                         decoding="async"
-                                        onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop'; }}
+                                        onError={(e) => { e.target.src = 'https://i.ytimg.com/vi/rmM9XP9j2ms/hqdefault.jpg'; }}
                                     />
                                     <div className="music-play-overlay">
                                         <div className="play-btn-icon"><i className="fas fa-play" aria-hidden="true"></i></div>

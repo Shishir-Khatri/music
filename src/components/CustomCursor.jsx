@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 
+const INTERACTIVE_SELECTOR = 'a, button, .music-card, .gallery-item, .nav-link';
+
 export default function CustomCursor() {
     const cursorRef = useRef(null);
     const followerRef = useRef(null);
     const [ripples, setRipples] = useState([]);
 
     useEffect(() => {
+        // Skip custom cursor on touch devices
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+            return;
+        }
+
         const cursor = cursorRef.current;
         const follower = followerRef.current;
         if (!cursor || !follower) return;
@@ -14,61 +21,55 @@ export default function CustomCursor() {
         let mouseY = 0;
         let followerX = 0;
         let followerY = 0;
+        let animationId;
 
         const onMouseMove = (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-
-            // Main cursor follows exactly
             cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
-            // Periodic ripples (sound waves)
-            if (Math.random() > 0.96) {
+            if (Math.random() > 0.97) {
                 const id = Date.now() + Math.random();
-                setRipples(prev => [...prev.slice(-8), { id, x: mouseX, y: mouseY }]);
+                setRipples(prev => [...prev.slice(-5), { id, x: mouseX, y: mouseY }]);
                 setTimeout(() => {
                     setRipples(prev => prev.filter(r => r.id !== id));
-                }, 1000);
+                }, 800);
             }
         };
 
         const animateFollower = () => {
-            // Smooth "liquid" easing for the follower
-            const ease = 0.12;
+            const ease = 0.16;
             followerX += (mouseX - followerX) * ease;
             followerY += (mouseY - followerY) * ease;
-
             follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
-            requestAnimationFrame(animateFollower);
+            animationId = requestAnimationFrame(animateFollower);
         };
 
-        const animationId = requestAnimationFrame(animateFollower);
-        document.addEventListener('mousemove', onMouseMove);
+        animationId = requestAnimationFrame(animateFollower);
+        document.addEventListener('mousemove', onMouseMove, { passive: true });
 
-        const handleEnter = () => {
-            follower.classList.add('hovering');
-            cursor.classList.add('hovering');
-        };
-        const handleLeave = () => {
-            follower.classList.remove('hovering');
-            cursor.classList.remove('hovering');
+        const onMouseOver = (e) => {
+            if (e.target.closest(INTERACTIVE_SELECTOR)) {
+                follower.classList.add('hovering');
+                cursor.classList.add('hovering');
+            }
         };
 
-        const addListeners = () => {
-            document.querySelectorAll('a, button, .music-card, .gallery-item, .nav-link').forEach(el => {
-                el.addEventListener('mouseenter', handleEnter);
-                el.addEventListener('mouseleave', handleLeave);
-            });
+        const onMouseOut = (e) => {
+            if (e.target.closest(INTERACTIVE_SELECTOR)) {
+                follower.classList.remove('hovering');
+                cursor.classList.remove('hovering');
+            }
         };
 
-        addListeners();
-        const observer = new MutationObserver(addListeners);
-        observer.observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('mouseover', onMouseOver, { passive: true });
+        document.addEventListener('mouseout', onMouseOut, { passive: true });
 
         return () => {
             document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseover', onMouseOver);
+            document.removeEventListener('mouseout', onMouseOut);
             cancelAnimationFrame(animationId);
-            observer.disconnect();
         };
     }, []);
 
